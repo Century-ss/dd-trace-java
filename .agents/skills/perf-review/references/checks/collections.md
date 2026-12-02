@@ -1,6 +1,6 @@
 # Wrong collection type
 
-Base P3.
+SEV-2/3.
 
 Three-step ladder: `LinkedHashMap → HashMap → POJO/record`. Lighter wins.
 

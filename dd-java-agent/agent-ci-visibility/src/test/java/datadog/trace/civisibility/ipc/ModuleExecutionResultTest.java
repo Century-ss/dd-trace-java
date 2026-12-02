@@ -5,14 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import datadog.trace.api.DD128bTraceId;
 import datadog.trace.api.DDTraceId;
-import datadog.trace.test.junit.utils.tabletest.TableTestTypeConverters;
 import java.nio.ByteBuffer;
 import java.util.List;
 import org.tabletest.junit.TableTest;
 import org.tabletest.junit.TypeConverter;
-import org.tabletest.junit.TypeConverterSources;
 
-@TypeConverterSources(TableTestTypeConverters.class)
 public class ModuleExecutionResultTest {
 
   @TableTest({
@@ -21,7 +18,7 @@ public class ModuleExecutionResultTest {
     "single framework                 |               | 12345        | 67890    | true            | false               | true                       | true                      | true                  | true                     | 1                 | [junit/4.13.2]             ",
     "multiple frameworks              |               | 12345        | 67890    | false           | true                | true                       | false                     | false                 | true                     | 2                 | [junit/4.13.2, junit/5.9.2]",
     "null framework version           | 12345         | 67890        | 67890    | false           | false               | false                      | true                      | true                  | false                    | 3                 | [junit/null, junit/5.9.2]  ",
-    "all enabled, null framework name | 12345         | 67890        | 67890    | true            | true                | true                       | true                      | true                  | true                     | Integer.MAX_VALUE | [junit/4.13.2, null/5.9.2] "
+    "all enabled, null framework name | 12345         | 67890        | 67890    | true            | true                | true                       | true                      | true                  | true                     | 2147483647        | [junit/4.13.2, null/5.9.2] "
   })
   void serializationAndDeserialization(
       Long sessionIdHigh,
@@ -33,7 +30,7 @@ public class ModuleExecutionResultTest {
       boolean earlyFlakeDetectionFaulty,
       boolean testManagementEnabled,
       boolean hasFailedTestReplayTests,
-      int testsSkippedTotal,
+      long testsSkippedTotal,
       List<TestFramework> testFrameworks) {
     DDTraceId sessionId =
         sessionIdHigh != null

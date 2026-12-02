@@ -1,6 +1,6 @@
 # Startup latency
 
-P2.
+SEV-2.
 
 "Once per process" treats startup costs as negligible — but that breaks for serverless (cold starts
 are routine), short-lived CI jobs, and deployments that track startup time.
